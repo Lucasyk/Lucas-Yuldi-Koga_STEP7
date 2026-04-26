@@ -134,10 +134,10 @@ LEFT JOIN orders ON orders.user_id = users.id
 WHERE orders.id IS NULL;
 
 --設問１２
-SELECT order_id,
+SELECT order_id
 FROM order_items
 GROUP BY order_id
-HAVING COUNT(DISTINCT product_id) = 2;
+HAVING COUNT(DISTINCT product_id) >= 2;
 
 --設問１３
 SELECT DISTINCT users.name
@@ -161,7 +161,8 @@ SUM(order_items.quantity) AS total_quantity
 FROM products
 JOIN order_items ON products.id = order_items.product_id
 GROUP BY order_items.product_id
-ORDER BY total_quantity DESC;
+ORDER BY total_quantity DESC
+LIMIt 1;
 
 --設問１６
 SELECT 
@@ -254,6 +255,6 @@ WHERE id IN (
     SELECT products.id
     FROM products
     LEFT JOIN order_items ON products.id = order_items.product_id
-    WHERE oi.product_id IS NULL
+    WHERE order_items.product_id IS NULL
   ) AS temp
 );
